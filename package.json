@@ -1,6 +1,6 @@
 {
 
-    "icon": ".assets/icon.png",
+  "icon": ".assets/icon.png",
   "publisher": "nangmanhunter-publisher",
   "repository": {
     "type": "git",
