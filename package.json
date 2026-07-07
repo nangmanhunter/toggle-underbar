@@ -14,8 +14,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "toggle-underbar.helloWorld",
-        "title": "Hello World"
+        "command": "toggle-underbar.toggle",
+        "title": "Toggle Underbar"
       }
     ],
     "keybindings": [
@@ -26,8 +26,6 @@
         "when": "editorTextFocus && !editorReadonly"
       }
     ]
-
-    
   },
   "scripts": {
     "vscode:prepublish": "pnpm run package",
