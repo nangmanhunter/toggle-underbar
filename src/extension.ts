@@ -16,11 +16,60 @@ export function activate(context: vscode.ExtensionContext) {
             selections.forEach(selection => {
                 // 1. 선택한 영역이 없을 때 (커서만 깜빡이고 있을 때) -> 커서가 있는 단어를 잡음
                 if (selection.isEmpty) {
-                    const wordRange = document.getWordRangeAtPosition(selection.active);
-                    if (wordRange) {
-                        toggleUnderbarForRange(document, wordRange, editBuilder);
-                    }
+
+
+									// 줄단위.단어맨맨
+									const lineNum = selection.active.line;
+									const line = document.lineAt(lineNum);
+									
+									// 들여쓰기 공백이 끝나는 첫 번째 '진짜 글자'의 인덱스를 찾습니다. (예: 공백 4칸이면 4)
+									const firstCharIdx = line.firstNonWhitespaceCharacterIndex;
+									
+									// 만약 빈 줄(공백만 있거나 아예 비어있는 줄)이면 그냥 패스
+									if (line.isEmptyOrWhitespace) {
+											return;
+									}
+
+									// 공백이 끝난 시점부터 그 줄의 끝까지를 타겟 범위로 잡습니다.
+									const contentRange = new vscode.Range(
+											new vscode.Position(lineNum, firstCharIdx),
+											line.range.end
+									);
+
+									toggleUnderbarForRange(document, contentRange, editBuilder);
+
+
+
+
+
+									// 줄단위.맨앞
+									// // 커서가 있는 행(Line) 번호 가져오기
+									// const lineNum = selection.active.line;
+									// // 해당 행의 전체 정보 객체 가져오기
+									// const line = document.lineAt(lineNum);
+									
+									// // 공백을 제외한 진짜 텍스트가 시작되는 위치를 잡을 수도 있지만,
+									// // 주석처럼 행의 '맨 앞(0번째 인덱스)'을 기준으로 범위를 잡습니다.
+									// const lineRange = line.range; 
+
+									// toggleUnderbarForRange(document, lineRange, editBuilder);
+
+
+
+
+									// 단어단위
+									// const wordRange = document.getWordRangeAtPosition(selection.active);
+									// if (wordRange) {
+									//     toggleUnderbarForRange(document, wordRange, editBuilder);
+									// }
+
+
+
                 } 
+
+
+
+
                 // 2. 블록 지정을 해서 텍스트를 선택했을 때
                 else {
                     toggleUnderbarForRange(document, selection, editBuilder);

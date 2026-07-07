@@ -1,8 +1,18 @@
 {
+
+    "icon": ".assets/icon.png",
+  "publisher": "nangmanhunter-publisher",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nangmanhunter/toggle-underbar.git"
+  },
+
+
+
   "name": "toggle-underbar",
   "displayName": "toggle-underbar",
   "description": "toggle-underbar",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -15,7 +25,7 @@
     "commands": [
       {
         "command": "toggle-underbar.toggle",
-        "title": "Toggle Underbar"
+        "title": "toggle-underbar"
       }
     ],
     "keybindings": [
